@@ -198,13 +198,14 @@ html[data-theme="light"] .site-header {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .nav-links a {
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-muted);
+  white-space: nowrap;
   transition: color 0.18s ease;
 }
 
@@ -249,6 +250,7 @@ html[data-theme="light"] .site-header {
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 
 html[data-theme="dark"] .icon-moon { display: none; }
@@ -370,8 +372,8 @@ html[data-theme="light"] .icon-sun { display: none; }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
-  gap: 2.5rem;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 2.25rem;
   align-items: center;
 }
 
@@ -495,24 +497,29 @@ html[data-theme="light"] .icon-sun { display: none; }
 .chrome-dots span:nth-child(3) { background: #22c55e; }
 
 .chrome-title {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .chrome-badge {
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   padding: 0.2rem 0.5rem;
   border-radius: 6px;
   background: rgba(245, 158, 11, 0.16);
   color: #fbbf24;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .code-preview {
   margin: 0;
-  padding: 1.2rem 1.25rem;
+  padding: 1.1rem 1.2rem;
   overflow-x: auto;
-  font-size: 0.81rem;
+  font-size: 0.76rem;
   line-height: 1.62;
   background: transparent;
 }
@@ -1001,6 +1008,12 @@ html[data-theme="light"] .icon-sun { display: none; }
 }
 
 /* Responsive */
+@media (max-width: 1040px) {
+  .nav-links {
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
   .hero-grid,
   .arch-grid,
@@ -1012,10 +1025,6 @@ html[data-theme="light"] .icon-sun { display: none; }
 
   .project-highlights {
     grid-template-columns: 1fr;
-  }
-
-  .nav-links {
-    display: none;
   }
 }
 

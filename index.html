@@ -118,13 +118,15 @@
   <span class="kw">@Transactional</span>
   <span class="kw">public</span> <span class="tp">OrderId</span> <span class="fn">createOrder</span>(<span class="tp">CreateOrderCommand</span> cmd) {
     <span class="tp">OrderId</span> id = <span class="tp">OrderId</span>.<span class="fn">generate</span>();
-    <span class="tp">Order</span> order = <span class="kw">new</span> <span class="tp">Order</span>(id, cmd.<span class="fn">customerId</span>(), items, cmd.<span class="fn">currency</span>());
+    <span class="tp">Order</span> order = <span class="kw">new</span> <span class="tp">Order</span>(
+        id, cmd.<span class="fn">customerId</span>(), items, cmd.<span class="fn">currency</span>());
 
     <span class="cm">// 1. Persist pure domain aggregate</span>
     orderRepository.<span class="fn">save</span>(order);
 
     <span class="cm">// 2. Atomic Outbox prevents dual-write loss</span>
-    order.<span class="fn">pullDomainEvents</span>().<span class="fn">forEach</span>(outboxRepository::<span class="fn">save</span>);
+    order.<span class="fn">pullDomainEvents</span>()
+        .<span class="fn">forEach</span>(outboxRepository::<span class="fn">save</span>);
     <span class="kw">return</span> id;
   }
 }</code></pre>
