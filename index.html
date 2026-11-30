@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Esteban Hernandez Gomez — Java Backend &amp; Distributed Systems Engineer</title>
+  <meta name="description" content="Portafolio de David Esteban Hernandez Gomez (@davhernandezgo) — Ingeniero Backend especializado en Java 17/21, Spring Boot 3, Arquitectura Hexagonal, PostgreSQL, Redis, Apache Storm y sistemas distribuidos." />
+  <meta property="og:title" content="David Esteban Hernandez Gomez — Java Backend Engineer" />
+  <meta property="og:description" content="Java 21 · Spring Boot 3 · Arquitectura Hexagonal · Transactional Outbox · Redis · PostgreSQL · Apache Storm · Go" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://davhernandezgo.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="David Hernandez Home">
+        <span class="brand-mark">{dh}</span>
+        <span class="brand-text">davhernandezgo</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#projects" data-i18n="nav.projects">Proyectos Java</a>
+        <a href="#architecture" data-i18n="nav.architecture">Arquitectura</a>
+        <a href="#stack" data-i18n="nav.stack">Stack Técnico</a>
+        <a href="#ecosystem" data-i18n="nav.ecosystem">Más Repositorios</a>
+        <a href="#contact" data-i18n="nav.contact">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-label="Switch language">
+          <span class="lang-pill">ES / EN</span>
+        </button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a href="https://github.com/davhernandezgo" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero.badge">Backend Developer · Colombia · Disponible para roles Java</span>
+          </div>
+
+          <h1 class="hero-title">
+            David Esteban Hernandez Gomez
+            <span class="hero-subtitle" data-i18n="hero.subtitle">Ingeniero Backend Java &amp; Sistemas Distribuidos</span>
+          </h1>
+
+          <p class="hero-description" data-i18n="hero.description">
+            Desarrollo microservicios y APIs resilientes en <strong>Java 17/21</strong> y <strong>Spring Boot 3</strong>, aplicando <strong>Arquitectura Hexagonal</strong>, <strong>DDD</strong>, consistencia transaccional (Transactional Outbox, bloqueos pesimistas), caché con <strong>Redis</strong>, persistencia en <strong>PostgreSQL</strong> y observabilidad en producción.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="hero.ctaProjects">Explorar Proyectos Java</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#architecture" class="btn btn-secondary" data-i18n="hero.ctaArch">Ver Arquitectura &amp; Código</a>
+            <a href="https://www.linkedin.com/in/davhernandezgo/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+            <a href="https://www.hackerrank.com/@davhernandezgo" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">HackerRank</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-value">Java 21 / 17</span>
+              <span class="metric-label" data-i18n="hero.m1">Records, Streams, Concurrencia</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">Spring Boot 3</span>
+              <span class="metric-label" data-i18n="hero.m2">JPA, Security JWT, Actuator</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">Clean / DDD</span>
+              <span class="metric-label" data-i18n="hero.m3">Ports &amp; Adapters, Outbox, CQRS</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Java Production Blueprint Summary">
+          <div class="card-chrome">
+            <div class="chrome-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="chrome-title">OrderApplicationService.java</span>
+            <span class="chrome-badge">Java 21 · Spring Boot 3.3</span>
+          </div>
+          <pre class="code-preview"><code><span class="kw">@Service</span>
+<span class="kw">public class</span> <span class="tp">OrderApplicationService</span>
+    <span class="kw">implements</span> <span class="tp">CreateOrderUseCase</span>, <span class="tp">GetOrderQuery</span> {
+
+  <span class="kw">@Override</span>
+  <span class="kw">@Transactional</span>
+  <span class="kw">public</span> <span class="tp">OrderId</span> <span class="fn">createOrder</span>(<span class="tp">CreateOrderCommand</span> cmd) {
+    <span class="tp">OrderId</span> id = <span class="tp">OrderId</span>.<span class="fn">generate</span>();
+    <span class="tp">Order</span> order = <span class="kw">new</span> <span class="tp">Order</span>(id, cmd.<span class="fn">customerId</span>(), items, cmd.<span class="fn">currency</span>());
+
+    <span class="cm">// 1. Persist pure domain aggregate</span>
+    orderRepository.<span class="fn">save</span>(order);
+
+    <span class="cm">// 2. Atomic Outbox prevents dual-write loss</span>
+    order.<span class="fn">pullDomainEvents</span>().<span class="fn">forEach</span>(outboxRepository::<span class="fn">save</span>);
+    <span class="kw">return</span> id;
+  }
+}</code></pre>
+          <div class="hero-card-footer">
+            <span class="chip chip-amber">Hexagonal Core</span>
+            <span class="chip chip-emerald">ACID Outbox</span>
+            <span class="chip chip-blue">Testcontainers</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- JAVA FEATURED PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="projects.eyebrow">Repositorios en GitHub · Backend Java</span>
+          <h2 class="section-title" data-i18n="projects.title">Proyectos Java &amp; Arquitectura Enterprise</h2>
+          <p class="section-subtitle" data-i18n="projects.subtitle">
+            Proyectos reales publicados en GitHub (@davhernandezgo y @DavidHernandez2001) con código limpio, migraciones Flyway, tests automatizados y Docker.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- PROJECT 1 -->
+          <article class="project-card project-featured">
+            <div class="project-top">
+              <div class="project-tag-group">
+                <span class="badge badge-java">Java 21</span>
+                <span class="badge badge-spring">Spring Boot 3.3.2</span>
+                <span class="badge badge-neutral">PostgreSQL 16 + Flyway</span>
+              </div>
+              <a href="https://github.com/davhernandezgo/spring-boot-clean-patterns" target="_blank" rel="noopener noreferrer" class="repo-link">
+                <span data-i18n="common.viewRepo">Ver repositorio</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="project-title">davhernandezgo / spring-boot-clean-patterns</h3>
+            <p class="project-summary" data-i18n="p1.summary">
+              Microservicio de referencia con <strong>Arquitectura Hexagonal (Ports &amp; Adapters)</strong>, <strong>Domain-Driven Design (DDD)</strong>, <strong>CQRS</strong> y <strong>Transactional Outbox</strong> para garantizar publicación confiable de eventos sin inconsistencias dual-write.
+            </p>
+
+            <div class="project-highlights">
+              <div class="highlight-box">
+                <h4 data-i18n="p1.h1Title">Dominio 100% Desacoplado</h4>
+                <p data-i18n="p1.h1Desc">
+                  El paquete <code>domain</code> (<code>Order</code>, <code>OrderItem</code>, <code>Money</code>, <code>OrderCreatedEvent</code>) usa Java 21 puro sin dependencias ni anotaciones de Spring o JPA.
+                </p>
+              </div>
+              <div class="highlight-box">
+                <h4 data-i18n="p1.h2Title">Transactional Outbox &amp; CQRS</h4>
+                <p data-i18n="p1.h2Desc">
+                  Separación explícita de puertos <code>CreateOrderUseCase</code> y <code>GetOrderQuery</code>. <code>OutboxPublisherScheduler</code> procesa eventos <code>PENDING</code> de forma atómica cada 5s.
+                </p>
+              </div>
+              <div class="highlight-box">
+                <h4 data-i18n="p1.h3Title">Observabilidad, Docs &amp; Testing</h4>
+                <p data-i18n="p1.h3Desc">
+                  SpringDoc OpenAPI 3 (Swagger UI), Actuator + Micrometer Prometheus, migraciones Flyway (<code>V1__init_schema.sql</code>), JUnit 5 y Testcontainers (PostgreSQL).
+                </p>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <div class="tech-pills">
+                <span>Ports &amp; Adapters</span>
+                <span>Strategy Pattern</span>
+                <span>Flyway</span>
+                <span>OpenAPI 3</span>
+                <span>Prometheus</span>
+                <span>Testcontainers</span>
+                <span>Docker</span>
+              </div>
+              <a href="https://github.com/davhernandezgo/spring-boot-clean-patterns" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                GitHub &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 2 -->
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-tag-group">
+                <span class="badge badge-java">Java 17</span>
+                <span class="badge badge-spring">Spring Boot 3.2.5</span>
+                <span class="badge badge-redis">Redis 7 Cache</span>
+              </div>
+              <a href="https://github.com/davhernandezgo/ecommerce-order-system" target="_blank" rel="noopener noreferrer" class="repo-link">
+                <span data-i18n="common.viewRepo">Ver repositorio</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="project-title">davhernandezgo / ecommerce-order-system</h3>
+            <p class="project-summary" data-i18n="p2.summary">
+              Sistema distribuido de gestión de pedidos e inventario e-commerce en Spring Boot 3, diseñado para evitar sobreventa bajo concurrencia y acelerar lecturas del catálogo con Redis y seguridad JWT stateless.
+            </p>
+
+            <ul class="feature-list">
+              <li data-i18n="p2.f1"><strong>Concurrencia Segura:</strong> Bloqueos pesimistas de escritura (<code>findAllByIdWithLock</code>) al descontar stock en transacciones ACID de PostgreSQL 16.</li>
+              <li data-i18n="p2.f2"><strong>Caché Cache-Aside con Redis:</strong> Catálogo de productos cacheado con Lettuce y TTL de 10 min, con invalidación automática en mutaciones.</li>
+              <li data-i18n="p2.f3"><strong>Seguridad Stateless JWT:</strong> Spring Security + JJWT (<code>JwtAuthenticationFilter</code>, <code>JwtTokenProvider</code>) y manejo global en <code>GlobalExceptionHandler</code>.</li>
+              <li data-i18n="p2.f4"><strong>Procesamiento Asíncrono &amp; Tests:</strong> Pool <code>@Async</code> (<code>orderTaskExecutor</code>) para notificaciones y tests con JUnit 5, Mockito y MockMvc.</li>
+            </ul>
+
+            <div class="project-footer">
+              <div class="tech-pills">
+                <span>Spring Security + JWT</span>
+                <span>Pessimistic Locks</span>
+                <span>Redis Lettuce</span>
+                <span>@Async</span>
+                <span>MockMvc</span>
+                <span>Docker Compose</span>
+              </div>
+              <a href="https://github.com/davhernandezgo/ecommerce-order-system" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+                GitHub &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 3 (Apache Storm Java) -->
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-tag-group">
+                <span class="badge badge-java">Java</span>
+                <span class="badge badge-neutral">Apache Storm</span>
+                <span class="badge badge-neutral">Gradle</span>
+              </div>
+              <a href="https://github.com/DavidHernandez2001/example-apache-storm" target="_blank" rel="noopener noreferrer" class="repo-link">
+                <span data-i18n="common.viewRepo">Ver repositorio</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="project-title">DavidHernandez2001 / example-apache-storm</h3>
+            <p class="project-summary" data-i18n="p3.summary">
+              Topología distribuida de procesamiento de flujos en tiempo real sobre la JVM usando Apache Storm, implementando un pipeline paralelo de Spouts y Bolts con estrategias de agrupación <code>shuffleGrouping</code> y <code>fieldsGrouping</code>.
+            </p>
+
+            <ul class="feature-list">
+              <li data-i18n="p3.f1"><strong>Pipeline Paralelo:</strong> <code>SendPhrasesSpout</code> (10) &rarr; <code>PhraseToWordsBolt</code> (15) &rarr; <code>ToLowerCaseBolt</code> (40) &rarr; <code>FilterWordsBolt</code> (20) &rarr; <code>WordCountBolt</code> (10).</li>
+              <li data-i18n="p3.f2"><strong>Particionamiento de Flujos:</strong> Uso de <code>fieldsGrouping</code> por clave de palabra para agregación determinística concurrente sin estado compartido.</li>
+            </ul>
+
+            <div class="project-footer">
+              <div class="tech-pills">
+                <span>Java</span>
+                <span>Apache Storm</span>
+                <span>Spouts &amp; Bolts</span>
+                <span>Stream Processing</span>
+                <span>Gradle</span>
+              </div>
+              <a href="https://github.com/DavidHernandez2001/example-apache-storm" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+                GitHub &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ARCHITECTURE BLUEPRINT -->
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="arch.eyebrow">Decisiones de Ingeniería</span>
+          <h2 class="section-title" data-i18n="arch.title">Arquitectura &amp; Patrones Aplicados en Java</h2>
+          <p class="section-subtitle" data-i18n="arch.subtitle">
+            Cómo estructuro servicios Spring Boot mantenibles, testables y preparados para concurrencia real.
+          </p>
+        </div>
+
+        <div class="arch-shell">
+          <div class="arch-tabs" role="tablist" aria-label="Architecture patterns">
+            <button class="arch-tab active" role="tab" aria-selected="true" data-tab="hexagonal" data-i18n="arch.tab1">
+              1. Arquitectura Hexagonal
+            </button>
+            <button class="arch-tab" role="tab" aria-selected="false" data-tab="outbox" data-i18n="arch.tab2">
+              2. Transactional Outbox
+            </button>
+            <button class="arch-tab" role="tab" aria-selected="false" data-tab="concurrency" data-i18n="arch.tab3">
+              3. Locks &amp; Redis Cache-Aside
+            </button>
+          </div>
+
+          <div class="arch-panel active" data-panel="hexagonal">
+            <div class="arch-grid">
+              <div class="arch-diagram" aria-label="Hexagonal Architecture Flow">
+                <div class="layer-card layer-in">
+                  <span class="layer-label">Driving Adapters (Web)</span>
+                  <strong>OrderController</strong>
+                  <small>Spring REST + OpenAPI 3 + Bean Validation</small>
+                </div>
+                <div class="flow-arrow">&darr; Commands / Queries &darr;</div>
+                <div class="layer-card layer-core">
+                  <span class="layer-label">Application Core &amp; Pure Domain (Java 21)</span>
+                  <strong>CreateOrderUseCase &rarr; OrderApplicationService &rarr; Order Aggregate</strong>
+                  <small>Money (VO) · OrderItem · OrderCreatedEvent (Cero dependencias de Spring)</small>
+                </div>
+                <div class="flow-arrow">&darr; Outbound SPI Ports &darr;</div>
+                <div class="layer-row">
+                  <div class="layer-card layer-out">
+                    <span class="layer-label">Persistence Adapter</span>
+                    <strong>OrderPersistenceAdapter</strong>
+                    <small>Spring Data JPA + PostgreSQL + Flyway</small>
+                  </div>
+                  <div class="layer-card layer-out">
+                    <span class="layer-label">Payment Strategy</span>
+                    <strong>PaymentGatewayAdapter</strong>
+                    <small>PaymentStrategy &rarr; StripePaymentStrategy</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arch-notes">
+                <h3 data-i18n="arch.h1Title">¿Por qué Hexagonal en Spring Boot?</h3>
+                <p data-i18n="arch.h1Desc">
+                  Acoplar las reglas de negocio con anotaciones <code>@Entity</code> o repositorios JPA dificulta las pruebas unitarias y encarece los cambios de infraestructura.
+                </p>
+                <ul class="check-list">
+                  <li data-i18n="arch.h1L1">El núcleo de dominio (<code>Order</code>, <code>Money</code>) valida invariantes con JUnit puro en milisegundos.</li>
+                  <li data-i18n="arch.h1L2">Los puertos de entrada (<code>CreateOrderUseCase</code>, <code>GetOrderQuery</code>) aplican CQRS desde la interfaz.</li>
+                  <li data-i18n="arch.h1L3">Los adaptadores de salida implementan interfaces SPI, facilitando mocks y cambio de proveedores.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-panel" data-panel="outbox">
+            <div class="arch-grid">
+              <div class="arch-diagram">
+                <div class="step-sequence">
+                  <div class="seq-step">
+                    <span class="seq-num">01</span>
+                    <div>
+                      <strong>POST /api/v1/orders</strong>
+                      <small data-i18n="arch.oStep1">El controlador valida el DTO y delega al caso de uso.</small>
+                    </div>
+                  </div>
+                  <div class="seq-step">
+                    <span class="seq-num">02</span>
+                    <div>
+                      <strong>@Transactional (ACID)</strong>
+                      <small data-i18n="arch.oStep2">Guarda el agregado <code>orders</code> y el evento en <code>outbox_events (PENDING)</code> en la misma transacción.</small>
+                    </div>
+                  </div>
+                  <div class="seq-step">
+                    <span class="seq-num">03</span>
+                    <div>
+                      <strong>OutboxPublisherScheduler</strong>
+                      <small data-i18n="arch.oStep3">Poller asíncrono lee lotes pendientes cada 5s, despacha al broker y marca <code>PROCESSED</code>.</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arch-notes">
+                <h3 data-i18n="arch.oTitle">Eliminando el problema Dual-Write</h3>
+                <p data-i18n="arch.oDesc">
+                  Publicar a Kafka/RabbitMQ directamente dentro de un método <code>@Transactional</code> puede dejar inconsistencia si la base de datos falla al hacer commit o si el broker cae después de guardar.
+                </p>
+                <ul class="check-list">
+                  <li data-i18n="arch.oL1">Garantía at-least-once: si la orden se persiste, su <code>OrderCreatedEvent</code> también queda guardado.</li>
+                  <li data-i18n="arch.oL2">Implementación limpia en <code>OutboxPublisherScheduler.java</code> con batching paginado (<code>PageRequest.of(0, 50)</code>).</li>
+                  <li data-i18n="arch.oL3">Desacopla latencia de red del broker de la respuesta HTTP <code>201 Created</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-panel" data-panel="concurrency">
+            <div class="arch-grid">
+              <div class="arch-diagram">
+                <div class="step-sequence">
+                  <div class="seq-step">
+                    <span class="seq-num">01</span>
+                    <div>
+                      <strong>findAllByIdWithLock(productIds)</strong>
+                      <small data-i18n="arch.cStep1">Adquiere bloqueo pesimista de escritura en PostgreSQL antes de validar y descontar inventario.</small>
+                    </div>
+                  </div>
+                  <div class="seq-step">
+                    <span class="seq-num">02</span>
+                    <div>
+                      <strong>ALLOWED_TRANSITIONS State Guard</strong>
+                      <small data-i18n="arch.cStep2">Máquina de estados explícita: <code>PENDING &rarr; PROCESSING &rarr; COMPLETED / CANCELLED</code>.</small>
+                    </div>
+                  </div>
+                  <div class="seq-step">
+                    <span class="seq-num">03</span>
+                    <div>
+                      <strong>Redis Cache-Aside (10m TTL)</strong>
+                      <small data-i18n="arch.cStep3">Lecturas rápidas del catálogo en Redis con evicción consistente al actualizar productos.</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arch-notes">
+                <h3 data-i18n="arch.cTitle">Integridad de Datos bajo Carga</h3>
+                <p data-i18n="arch.cDesc">
+                  En sistemas de órdenes e inventario, dos requests concurrentes pueden leer el mismo stock disponible si no se sincronizan adecuadamente.
+                </p>
+                <ul class="check-list">
+                  <li data-i18n="arch.cL1">Evita overselling con bloqueos pesimistas transaccionales en <code>OrderServiceImpl</code>.</li>
+                  <li data-i18n="arch.cL2">Snapshots de precio unitario en <code>OrderItem</code> para preservar integridad histórica contable.</li>
+                  <li data-i18n="arch.cL3">Notificaciones ejecutadas en pool dedicado <code>@Async("orderTaskExecutor")</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH STACK MATRIX -->
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="stack.eyebrow">Competencias Técnicas</span>
+          <h2 class="section-title" data-i18n="stack.title">Stack Backend Java, Cloud &amp; Observabilidad</h2>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h3 data-i18n="stack.c1">Lenguajes &amp; Runtime</h3>
+            <div class="stack-tags">
+              <span>Java 21 LTS</span>
+              <span>Java 17</span>
+              <span>Go (Golang)</span>
+              <span>Python</span>
+              <span>SQL / NoSQL</span>
+              <span>TypeScript</span>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <h3 data-i18n="stack.c2">Ecosistema Spring &amp; JVM</h3>
+            <div class="stack-tags">
+              <span>Spring Boot 3</span>
+              <span>Spring Data JPA / Hibernate</span>
+              <span>Spring Security + JWT</span>
+              <span>Spring Validation</span>
+              <span>SpringDoc OpenAPI 3</span>
+              <span>Spring Actuator</span>
+              <span>Apache Storm</span>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <h3 data-i18n="stack.c3">Arquitectura &amp; Patrones</h3>
+            <div class="stack-tags">
+              <span>Hexagonal / Clean Architecture</span>
+              <span>Domain-Driven Design</span>
+              <span>CQRS</span>
+              <span>Transactional Outbox</span>
+              <span>Strategy &amp; Factory</span>
+              <span>SOLID &amp; GoF</span>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <h3 data-i18n="stack.c4">Datos, Caché &amp; Mensajería</h3>
+            <div class="stack-tags">
+              <span>PostgreSQL 16</span>
+              <span>Flyway Migrations</span>
+              <span>Redis 7 (Cache-Aside)</span>
+              <span>BigQuery</span>
+              <span>Apache Kafka</span>
+              <span>RabbitMQ</span>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <h3 data-i18n="stack.c5">Testing &amp; Build</h3>
+            <div class="stack-tags">
+              <span>JUnit 5</span>
+              <span>Mockito</span>
+              <span>MockMvc</span>
+              <span>Testcontainers</span>
+              <span>Maven 3.9</span>
+              <span>Gradle</span>
+            </div>
+          </div>
+
+          <div class="stack-card">
+            <h3 data-i18n="stack.c6">Cloud &amp; Observabilidad</h3>
+            <div class="stack-tags">
+              <span>Docker &amp; Docker Compose</span>
+              <span>Google Cloud</span>
+              <span>GitHub Actions CI</span>
+              <span>DataDog / NewRelic</span>
+              <span>Kibana</span>
+              <span>Prometheus / Micrometer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLEMENTARY SYSTEMS -->
+    <section id="ecosystem" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="eco.eyebrow">Más Repositorios en GitHub</span>
+          <h2 class="section-title" data-i18n="eco.title">Sistemas Distribuidos, Go &amp; Concurrencia</h2>
+          <p class="section-subtitle" data-i18n="eco.subtitle">
+            Proyectos complementarios publicados en mis cuentas de GitHub que demuestran arquitectura de microservicios, concurrencia y despliegue en la nube.
+          </p>
+        </div>
+
+        <div class="eco-grid">
+          <a href="https://github.com/davhernandezgo/go-concurrency-patterns" target="_blank" rel="noopener noreferrer" class="eco-card">
+            <div class="eco-head">
+              <span class="badge badge-go">Go 1.22+</span>
+              <span class="eco-arrow">&nearr;</span>
+            </div>
+            <h3>go-concurrency-patterns</h3>
+            <p data-i18n="eco.g1">
+              Suite con benchmarks y tests de 17 patrones de concurrencia y resiliencia: Worker Pool con backpressure, Circuit Breaker, Saga Orchestrator, Rate Limiter, LMAX Disruptor y Actor Model.
+            </p>
+          </a>
+
+          <a href="https://github.com/DavidHernandez2001/aims_schedule_ms" target="_blank" rel="noopener noreferrer" class="eco-card">
+            <div class="eco-head">
+              <span class="badge badge-go">Go + Gin + GCP</span>
+              <span class="eco-arrow">&nearr;</span>
+            </div>
+            <h3>aims_schedule_ms</h3>
+            <p data-i18n="eco.g2">
+              Microservicio de gestión de horarios para AIMS (Academic Information Management System) con Gin, PostgreSQL, Docker, CI/CD en GitHub Actions y despliegue en Google Cloud.
+            </p>
+          </a>
+
+          <a href="https://github.com/davhernandezgo/2026-worldcup-montecarlo-engine" target="_blank" rel="noopener noreferrer" class="eco-card">
+            <div class="eco-head">
+              <span class="badge badge-go">Go + Fiber + TS</span>
+              <span class="eco-arrow">&nearr;</span>
+            </div>
+            <h3>2026-worldcup-montecarlo-engine</h3>
+            <p data-i18n="eco.g3">
+              Motor concurrente de simulación Monte Carlo capaz de ejecutar 100 torneos completos en paralelo mediante pools de goroutines, canales y frontend analítico en React/TypeScript.
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <span class="eyebrow" data-i18n="contact.eyebrow">Conectemos</span>
+            <h2 class="contact-title" data-i18n="contact.title">¿Buscas un Ingeniero Backend Java / Spring Boot?</h2>
+            <p class="contact-desc" data-i18n="contact.desc">
+              Disponible para entrevistas técnicas, revisión de código de estos proyectos y roles de desarrollo backend con Java, Spring Boot 3, PostgreSQL y arquitecturas distribuidas.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a href="mailto:davhernandezgo@gmail.com" class="btn btn-primary">
+              davhernandezgo@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/davhernandezgo/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              LinkedIn / davhernandezgo
+            </a>
+            <a href="https://github.com/davhernandezgo" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              GitHub / davhernandezgo
+            </a>
+            <a href="https://github.com/DavidHernandez2001" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              GitHub / DavidHernandez2001
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> David Esteban Hernandez Gomez (@davhernandezgo)</span>
+      <span data-i18n="footer.note">GitHub Pages Portfolio · Java Backend &amp; Distributed Systems</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
