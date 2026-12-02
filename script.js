@@ -20,7 +20,7 @@
       "projects.eyebrow": "Repositorios en GitHub · Backend Java",
       "projects.title": "Proyectos Java & Arquitectura Enterprise",
       "projects.subtitle":
-        "Proyectos reales publicados en GitHub (@davhernandezgo y @DavidHernandez2001) con código limpio, migraciones Flyway, tests automatizados y Docker.",
+        "Proyectos reales publicados en GitHub con código limpio, migraciones Flyway, tests automatizados y Docker.",
       "common.viewRepo": "Ver repositorio",
 
       "p1.summary":
@@ -148,7 +148,7 @@
       "projects.eyebrow": "GitHub Repositories · Java Backend",
       "projects.title": "Java Projects & Enterprise Architecture",
       "projects.subtitle":
-        "Real public repositories on GitHub (@davhernandezgo and @DavidHernandez2001) featuring clean code, Flyway migrations, automated tests, and Docker.",
+        "Real public repositories on GitHub featuring clean code, Flyway migrations, automated tests, and Docker.",
       "common.viewRepo": "View repository",
 
       "p1.summary":
