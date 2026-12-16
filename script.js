@@ -1,6 +1,7 @@
 (() => {
   const translations = {
     es: {
+      "a11y.skipToContent": "Saltar al contenido principal",
       "nav.projects": "Proyectos Java",
       "nav.architecture": "Arquitectura",
       "nav.stack": "Stack Técnico",
@@ -129,6 +130,7 @@
       "footer.note": "GitHub Pages Portfolio · Java Backend & Distributed Systems"
     },
     en: {
+      "a11y.skipToContent": "Skip to main content",
       "nav.projects": "Java Projects",
       "nav.architecture": "Architecture",
       "nav.stack": "Tech Stack",
@@ -258,20 +260,54 @@
     }
   };
 
-  let currentLang = localStorage.getItem("portfolio_lang") || "es";
-  const htmlEl = document.documentElement;
+  const memoryStorage = new Map();
 
-  const savedTheme = localStorage.getItem("portfolio_theme");
+  function readStorage(key) {
+    try {
+      return window.localStorage ? window.localStorage.getItem(key) : memoryStorage.get(key) ?? null;
+    } catch {
+      return memoryStorage.get(key) ?? null;
+    }
+  }
+
+  function writeStorage(key, value) {
+    memoryStorage.set(key, value);
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(key, value);
+      }
+    } catch {
+      // Ignore SecurityError / QuotaExceededError in private browsing contexts
+    }
+  }
+
+  let currentLang = readStorage("portfolio_lang") === "en" ? "en" : "es";
+  const htmlEl = document.documentElement;
+  const themeBtn = document.getElementById("theme-toggle");
+
+  function applyTheme(theme) {
+    const resolved = theme === "light" ? "light" : "dark";
+    htmlEl.setAttribute("data-theme", resolved);
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", resolved === "light" ? "true" : "false");
+    }
+  }
+
+  const savedTheme = readStorage("portfolio_theme");
   if (savedTheme === "light" || savedTheme === "dark") {
-    htmlEl.setAttribute("data-theme", savedTheme);
+    applyTheme(savedTheme);
+  } else if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: light)").matches) {
+    applyTheme("light");
+  } else {
+    applyTheme(htmlEl.getAttribute("data-theme") || "dark");
   }
 
   function applyLanguage(lang) {
-    currentLang = lang;
-    htmlEl.setAttribute("lang", lang);
-    localStorage.setItem("portfolio_lang", lang);
+    currentLang = lang === "en" ? "en" : "es";
+    htmlEl.setAttribute("lang", currentLang);
+    writeStorage("portfolio_lang", currentLang);
 
-    const dict = translations[lang];
+    const dict = translations[currentLang];
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (dict[key]) {
@@ -281,7 +317,7 @@
 
     const langBtn = document.querySelector("#lang-toggle .lang-pill");
     if (langBtn) {
-      langBtn.textContent = lang === "es" ? "ES → EN" : "EN → ES";
+      langBtn.textContent = currentLang === "es" ? "ES → EN" : "EN → ES";
     }
   }
 
@@ -289,29 +325,61 @@
     applyLanguage(currentLang === "es" ? "en" : "es");
   });
 
-  document.getElementById("theme-toggle")?.addEventListener("click", () => {
+  themeBtn?.addEventListener("click", () => {
     const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    htmlEl.setAttribute("data-theme", next);
-    localStorage.setItem("portfolio_theme", next);
+    applyTheme(next);
+    writeStorage("portfolio_theme", next);
   });
 
-  // Architecture tabs
-  const tabs = document.querySelectorAll(".arch-tab");
-  const panels = document.querySelectorAll(".arch-panel");
+  // WAI-ARIA Architecture tabs with ArrowLeft / ArrowRight / Home / End keyboard navigation
+  const tabs = Array.from(document.querySelectorAll(".arch-tab"));
+  const panels = Array.from(document.querySelectorAll(".arch-panel"));
 
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.getAttribute("data-tab");
+  function activateTab(tab, moveFocus) {
+    const target = tab.getAttribute("data-tab");
 
-      tabs.forEach((t) => {
-        t.classList.remove("active");
-        t.setAttribute("aria-selected", "false");
-      });
-      panels.forEach((p) => p.classList.remove("active"));
+    tabs.forEach((t) => {
+      const isSelected = t === tab;
+      t.classList.toggle("active", isSelected);
+      t.setAttribute("aria-selected", isSelected ? "true" : "false");
+      t.setAttribute("tabindex", isSelected ? "0" : "-1");
+    });
 
-      tab.classList.add("active");
-      tab.setAttribute("aria-selected", "true");
-      document.querySelector(`.arch-panel[data-panel="${target}"]`)?.classList.add("active");
+    panels.forEach((panel) => {
+      const matches = panel.getAttribute("data-panel") === target;
+      panel.classList.toggle("active", matches);
+      if (matches) {
+        panel.removeAttribute("hidden");
+      } else {
+        panel.setAttribute("hidden", "");
+      }
+    });
+
+    if (moveFocus && typeof tab.focus === "function") {
+      tab.focus();
+    }
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(tab, false));
+
+    tab.addEventListener("keydown", (event) => {
+      if (tabs.length === 0) return;
+      let nextIndex = -1;
+      if (event.key === "ArrowRight") {
+        nextIndex = (index + 1) % tabs.length;
+      } else if (event.key === "ArrowLeft") {
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = tabs.length - 1;
+      }
+
+      if (nextIndex !== -1) {
+        event.preventDefault();
+        activateTab(tabs[nextIndex], true);
+      }
     });
   });
 
