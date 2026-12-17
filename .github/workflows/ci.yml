@@ -1,0 +1,41 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-portfolio:
+    name: Syntax, Accessibility, i18n & Assets Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check Required GitHub Pages Files
+        run: |
+          for file in .nojekyll index.html styles.css script.js favicon.svg README.md; do
+            test -f "$file" || { echo "Missing required file: $file"; exit 1; }
+          done
+
+      - name: Check JavaScript Syntax
+        run: node --check script.js
+
+      - name: Run Portfolio i18n, Accessibility & DOM Tests
+        run: node --test tests/portfolio.test.mjs

@@ -1,8 +1,16 @@
 # davhernandezgo.github.io
 
+[![CI Pipeline](https://github.com/davhernandezgo/davhernandezgo.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/davhernandezgo/davhernandezgo.github.io/actions/workflows/ci.yml)
+
 Personal developer portfolio for **David Esteban Hernandez Gomez** (`@davhernandezgo`), tailored for **Java Backend & Distributed Systems** engineering roles.
 
 Live URL (once published on GitHub Pages): `https://davhernandezgo.github.io`
+
+## Local Verification
+
+```bash
+node --check script.js && node --test tests/portfolio.test.mjs
+```
 
 ## Highlighted Repositories
 

@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#top" class="skip-link" data-i18n="a11y.skipToContent">Saltar al contenido principal</a>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
@@ -307,18 +308,18 @@
 
         <div class="arch-shell">
           <div class="arch-tabs" role="tablist" aria-label="Architecture patterns">
-            <button class="arch-tab active" role="tab" aria-selected="true" data-tab="hexagonal" data-i18n="arch.tab1">
+            <button id="tab-hexagonal" class="arch-tab active" type="button" role="tab" aria-selected="true" aria-controls="panel-hexagonal" tabindex="0" data-tab="hexagonal" data-i18n="arch.tab1">
               1. Arquitectura Hexagonal
             </button>
-            <button class="arch-tab" role="tab" aria-selected="false" data-tab="outbox" data-i18n="arch.tab2">
+            <button id="tab-outbox" class="arch-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-outbox" tabindex="-1" data-tab="outbox" data-i18n="arch.tab2">
               2. Transactional Outbox
             </button>
-            <button class="arch-tab" role="tab" aria-selected="false" data-tab="concurrency" data-i18n="arch.tab3">
+            <button id="tab-concurrency" class="arch-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-concurrency" tabindex="-1" data-tab="concurrency" data-i18n="arch.tab3">
               3. Locks &amp; Redis Cache-Aside
             </button>
           </div>
 
-          <div class="arch-panel active" data-panel="hexagonal">
+          <div id="panel-hexagonal" class="arch-panel active" role="tabpanel" aria-labelledby="tab-hexagonal" tabindex="0" data-panel="hexagonal">
             <div class="arch-grid">
               <div class="arch-diagram" aria-label="Hexagonal Architecture Flow">
                 <div class="layer-card layer-in">
@@ -361,7 +362,7 @@
             </div>
           </div>
 
-          <div class="arch-panel" data-panel="outbox">
+          <div id="panel-outbox" class="arch-panel" role="tabpanel" aria-labelledby="tab-outbox" tabindex="0" hidden data-panel="outbox">
             <div class="arch-grid">
               <div class="arch-diagram">
                 <div class="step-sequence">
@@ -403,7 +404,7 @@
             </div>
           </div>
 
-          <div class="arch-panel" data-panel="concurrency">
+          <div id="panel-concurrency" class="arch-panel" role="tabpanel" aria-labelledby="tab-concurrency" tabindex="0" hidden data-panel="concurrency">
             <div class="arch-grid">
               <div class="arch-diagram">
                 <div class="step-sequence">
