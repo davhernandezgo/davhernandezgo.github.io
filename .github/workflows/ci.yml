@@ -26,11 +26,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Check Required GitHub Pages Files
         run: |
-          for file in .nojekyll index.html styles.css script.js favicon.svg README.md; do
+          for file in .nojekyll index.html styles.css script.js favicon.svg README.md .github/PULL_REQUEST_TEMPLATE.md; do
             test -f "$file" || { echo "Missing required file: $file"; exit 1; }
           done
 
@@ -38,4 +38,4 @@ jobs:
         run: node --check script.js
 
       - name: Run Portfolio i18n, Accessibility & DOM Tests
-        run: node --test tests/portfolio.test.mjs
+        run: node --test --test-reporter=spec tests/portfolio.test.mjs

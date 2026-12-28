@@ -182,7 +182,7 @@
               <div class="highlight-box">
                 <h4 data-i18n="p1.h2Title">Transactional Outbox &amp; CQRS</h4>
                 <p data-i18n="p1.h2Desc">
-                  Separación explícita de puertos <code>CreateOrderUseCase</code> y <code>GetOrderQuery</code>. <code>OutboxPublisherScheduler</code> procesa eventos <code>PENDING</code> de forma atómica cada 5s.
+                  Separación explícita de puertos <code>CreateOrderUseCase</code> y <code>GetOrderQuery</code>. <code>OutboxPublisherScheduler</code> procesa eventos <code>PENDING</code> con replay DLQ y bloqueo optimista <code>@Version</code>.
                 </p>
               </div>
               <div class="highlight-box">
@@ -231,7 +231,7 @@
             </p>
 
             <ul class="feature-list">
-              <li data-i18n="p2.f1"><strong>Concurrencia Segura:</strong> Bloqueos pesimistas de escritura (<code>findAllByIdWithLock</code>) al descontar stock en transacciones ACID de PostgreSQL 16.</li>
+              <li data-i18n="p2.f1"><strong>Concurrencia Segura:</strong> Bloqueos pesimistas de escritura (<code>findAllByIdWithLock</code> / <code>findByIdWithLock</code>) en órdenes y cancelaciones concurrentes sobre PostgreSQL 16.</li>
               <li data-i18n="p2.f2"><strong>Caché Cache-Aside con Redis:</strong> Catálogo de productos cacheado con Lettuce y TTL de 10 min, con invalidación automática en mutaciones.</li>
               <li data-i18n="p2.f3"><strong>Seguridad Stateless JWT:</strong> Spring Security + JJWT (<code>JwtAuthenticationFilter</code>, <code>JwtTokenProvider</code>) y manejo global en <code>GlobalExceptionHandler</code>.</li>
               <li data-i18n="p2.f4"><strong>Procesamiento Asíncrono &amp; Tests:</strong> Pool <code>@Async</code> (<code>orderTaskExecutor</code>) para notificaciones y tests con JUnit 5, Mockito y MockMvc.</li>
