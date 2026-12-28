@@ -31,7 +31,7 @@
         "El paquete <code>domain</code> (<code>Order</code>, <code>OrderItem</code>, <code>Money</code>, <code>OrderCreatedEvent</code>) usa Java 21 puro sin dependencias ni anotaciones de Spring o JPA.",
       "p1.h2Title": "Transactional Outbox & CQRS",
       "p1.h2Desc":
-        "Separación explícita de puertos <code>CreateOrderUseCase</code> y <code>GetOrderQuery</code>. <code>OutboxPublisherScheduler</code> procesa eventos <code>PENDING</code> de forma atómica cada 5s.",
+        "Separación explícita de puertos <code>CreateOrderUseCase</code> y <code>GetOrderQuery</code>. <code>OutboxPublisherScheduler</code> procesa eventos <code>PENDING</code> con replay DLQ y bloqueo optimista <code>@Version</code>.",
       "p1.h3Title": "Observabilidad, Docs & Testing",
       "p1.h3Desc":
         "SpringDoc OpenAPI 3 (Swagger UI), Actuator + Micrometer Prometheus, migraciones Flyway (<code>V1__init_schema.sql</code>), JUnit 5 y Testcontainers (PostgreSQL).",
@@ -39,7 +39,7 @@
       "p2.summary":
         "Sistema distribuido de gestión de pedidos e inventario e-commerce en Spring Boot 3, diseñado para evitar sobreventa bajo concurrencia y acelerar lecturas del catálogo con Redis y seguridad JWT stateless.",
       "p2.f1":
-        "<strong>Concurrencia Segura:</strong> Bloqueos pesimistas de escritura (<code>findAllByIdWithLock</code>) al descontar stock en transacciones ACID de PostgreSQL 16.",
+        "<strong>Concurrencia Segura:</strong> Bloqueos pesimistas de escritura (<code>findAllByIdWithLock</code> / <code>findByIdWithLock</code>) en órdenes y cancelaciones concurrentes sobre PostgreSQL 16.",
       "p2.f2":
         "<strong>Caché Cache-Aside con Redis:</strong> Catálogo de productos cacheado con Lettuce y TTL de 10 min, con invalidación automática en mutaciones.",
       "p2.f3":
@@ -160,7 +160,7 @@
         "The <code>domain</code> package (<code>Order</code>, <code>OrderItem</code>, <code>Money</code>, <code>OrderCreatedEvent</code>) uses pure Java 21 with zero Spring or JPA annotations.",
       "p1.h2Title": "Transactional Outbox & CQRS",
       "p1.h2Desc":
-        "Explicit separation of <code>CreateOrderUseCase</code> and <code>GetOrderQuery</code> ports. <code>OutboxPublisherScheduler</code> atomically dispatches <code>PENDING</code> events every 5s.",
+        "Explicit separation of <code>CreateOrderUseCase</code> and <code>GetOrderQuery</code> ports. <code>OutboxPublisherScheduler</code> processes <code>PENDING</code> events with DLQ replay and <code>@Version</code> optimistic locking.",
       "p1.h3Title": "Observability, Docs & Testing",
       "p1.h3Desc":
         "SpringDoc OpenAPI 3 (Swagger UI), Actuator + Micrometer Prometheus, Flyway migrations (<code>V1__init_schema.sql</code>), JUnit 5, and Testcontainers (PostgreSQL).",
@@ -168,7 +168,7 @@
       "p2.summary":
         "Distributed e-commerce order and inventory management API in Spring Boot 3, engineered to prevent overselling under concurrent load and accelerate catalog reads with Redis and stateless JWT security.",
       "p2.f1":
-        "<strong>Safe Concurrency:</strong> Pessimistic write locks (<code>findAllByIdWithLock</code>) when deducting stock inside PostgreSQL 16 ACID transactions.",
+        "<strong>Safe Concurrency:</strong> Pessimistic write locks (<code>findAllByIdWithLock</code> / <code>findByIdWithLock</code>) on stock allocation and concurrent cancellations in PostgreSQL 16.",
       "p2.f2":
         "<strong>Redis Cache-Aside:</strong> Product catalog cached via Lettuce with a 10-minute TTL and automatic eviction on mutations.",
       "p2.f3":
@@ -281,9 +281,42 @@
     }
   }
 
-  let currentLang = readStorage("portfolio_lang") === "en" ? "en" : "es";
+  function resolveInitialLang() {
+    try {
+      const search = window.location && typeof window.location.search === "string" ? window.location.search : "";
+      if (search && typeof URLSearchParams === "function") {
+        const param = new URLSearchParams(search).get("lang");
+        if (param === "en" || param === "es") {
+          return param;
+        }
+      }
+    } catch {
+      // Ignore malformed query string
+    }
+    return readStorage("portfolio_lang") === "en" ? "en" : "es";
+  }
+
+  let currentLang = resolveInitialLang();
   const htmlEl = document.documentElement;
+  const langToggleBtn = document.getElementById("lang-toggle");
   const themeBtn = document.getElementById("theme-toggle");
+
+  function syncControlLabels() {
+    if (langToggleBtn) {
+      langToggleBtn.setAttribute(
+        "aria-label",
+        currentLang === "es" ? "Switch language to English" : "Cambiar idioma a español"
+      );
+    }
+    if (themeBtn) {
+      const isLight = htmlEl.getAttribute("data-theme") === "light";
+      if (currentLang === "es") {
+        themeBtn.setAttribute("aria-label", isLight ? "Cambiar a tema oscuro" : "Cambiar a tema claro");
+      } else {
+        themeBtn.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+      }
+    }
+  }
 
   function applyTheme(theme) {
     const resolved = theme === "light" ? "light" : "dark";
@@ -291,6 +324,7 @@
     if (themeBtn) {
       themeBtn.setAttribute("aria-pressed", resolved === "light" ? "true" : "false");
     }
+    syncControlLabels();
   }
 
   const savedTheme = readStorage("portfolio_theme");
@@ -319,6 +353,7 @@
     if (langBtn) {
       langBtn.textContent = currentLang === "es" ? "ES → EN" : "EN → ES";
     }
+    syncControlLabels();
   }
 
   document.getElementById("lang-toggle")?.addEventListener("click", () => {

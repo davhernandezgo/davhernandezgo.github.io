@@ -8,7 +8,7 @@ const rootDir = path.resolve(import.meta.dirname, '..');
 const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
 const scriptSource = fs.readFileSync(path.join(rootDir, 'script.js'), 'utf8');
 
-function createDomSandbox({ throwOnStorage = false } = {}) {
+function createDomSandbox({ throwOnStorage = false, search = '' } = {}) {
   const attributes = {
     html: new Map([
       ['lang', 'es'],
@@ -107,6 +107,7 @@ function createDomSandbox({ throwOnStorage = false } = {}) {
   };
 
   const windowMock = {
+    location: { search },
     localStorage: localStorageMock,
     matchMedia: () => ({ matches: false })
   };
@@ -115,6 +116,7 @@ function createDomSandbox({ throwOnStorage = false } = {}) {
     window: windowMock,
     document: documentMock,
     localStorage: localStorageMock,
+    URLSearchParams,
     Map,
     Date
   });
@@ -196,5 +198,31 @@ describe('Portfolio HTML, i18n, Security & Accessibility Verification', () => {
     assert.equal(dom.tabs[1].focused, true);
     assert.equal(dom.panels[1].hasAttribute('hidden'), false);
     assert.equal(dom.panels[0].hasAttribute('hidden'), true);
+    assert.equal(dom.langBtn.getAttribute('aria-label'), 'Cambiar idioma a español');
+    assert.equal(dom.themeBtn.getAttribute('aria-label'), 'Switch to dark theme');
+  });
+
+  it('honors ?lang=en query parameter, avoids orphan i18n keys, and verifies CSS & local asset integrity', () => {
+    const dom = createDomSandbox({ search: '?lang=en' });
+    assert.equal(dom.attributes.html.get('lang'), 'en');
+    assert.equal(dom.i18nNode.innerHTML, 'Java Projects');
+    assert.equal(dom.langBtn.getAttribute('aria-label'), 'Cambiar idioma a español');
+
+    const htmlKeys = new Set([...html.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]));
+    const translationsMatch = scriptSource.match(/const translations = (\{[\s\S]*?\n  \});/);
+    const translations = vm.runInNewContext(`(${translationsMatch[1]})`);
+    for (const key of Object.keys(translations.es)) {
+      assert.ok(htmlKeys.has(key), `Orphan i18n key '${key}' not referenced in index.html`);
+    }
+
+    for (const asset of ['favicon.svg', 'styles.css', 'script.js']) {
+      assert.ok(html.includes(asset), `Expected index.html to reference ${asset}`);
+      assert.ok(fs.existsSync(path.join(rootDir, asset)), `Missing referenced asset ${asset}`);
+    }
+
+    const css = fs.readFileSync(path.join(rootDir, 'styles.css'), 'utf8');
+    const openBraces = (css.match(/\{/g) || []).length;
+    const closeBraces = (css.match(/\}/g) || []).length;
+    assert.equal(openBraces, closeBraces, 'Balanced curly braces required in styles.css');
   });
 });
